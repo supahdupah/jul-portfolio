@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import Lightbox from './Lightbox'
 import { useInfiniteScroll } from '@/hooks/useInfiniteScroll'
+import { withBasePath } from '@/lib/paths'
 
 interface GalleryProps {
   images: string[]
@@ -46,7 +47,7 @@ export default function Gallery({ images }: GalleryProps) {
             aria-label="Open image"
           >
             <Image
-              src={src}
+              src={withBasePath(src)}
               alt=""
               fill
               sizes="(max-width: 767px) calc(100vw - 3rem), calc((100vw - 320px - 9rem) / 3)"
